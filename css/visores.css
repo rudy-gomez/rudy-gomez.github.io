@@ -928,11 +928,23 @@ figure.exp__captura {
 
 .movil__redes {
   display: flex;
-  gap: 18px;
-  margin-top: 20px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(241, 236, 227, 0.1);
-  font-size: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -10px 0 22px;
+  font-size: 13px;
+}
+
+.movil__redes a {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid rgba(241, 236, 227, 0.18);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.movil__redes a:hover {
+  border-color: var(--acento);
+  color: var(--acento);
 }
 
 .movil__redes .pendiente {

@@ -38,7 +38,7 @@ const Proyectos = (() => {
         <div><dt>Rol</dt><dd>${escapar(p.rol)}</dd></div>
         <div><dt>Año</dt><dd>${escapar(p.anio)}</dd></div>
         <div><dt>Estado</dt><dd>${escapar(p.estado)}</dd></div>
-        <div><dt>Tecnologías</dt><dd>${p.stack.map(escapar).join(" · ")}</dd></div>
+        ${p.stack.length ? `<div><dt>Tecnologías</dt><dd>${p.stack.map(escapar).join(" · ")}</dd></div>` : ""}
       </dl>
       <div class="exp__cuerpo">
         <div>

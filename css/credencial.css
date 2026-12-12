@@ -223,8 +223,8 @@
 .dorso__monograma {
   display: grid;
   grid-template-columns: repeat(11, 1fr);
-  gap: 6px;
-  margin: 28px 0;
+  gap: 5px;
+  margin: 18px 0;
 }
 
 .dorso__monograma span {
@@ -239,7 +239,7 @@
 
 .dorso__datos {
   display: grid;
-  gap: 14px;
+  gap: 10px;
   margin-top: auto;
 }
 
@@ -248,7 +248,7 @@
 }
 
 .dorso__datos dd {
-  margin-top: 3px;
-  font-size: 15px;
+  margin-top: 2px;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }

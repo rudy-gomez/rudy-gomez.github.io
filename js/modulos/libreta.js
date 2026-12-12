@@ -28,9 +28,9 @@ const Libreta = (() => {
       izq: `
         <p class="hoja__etiqueta">01 — Perfil</p>
         <h2 class="hoja__titulo" id="libro-titulo">Hola, soy Rudy.</h2>
-        <p class="hoja__lead">Estudio Ingeniería de Sistemas en la UNSCH y hago software que la gente usa: apps web, APIs y bases de datos.</p>
-        <p class="hoja__texto">Lo que más disfruto es la parte de los datos: diseñar bien la base, procesar información que llega desordenada y convertirla en algo que se pueda consultar o mostrar. En SubeYA me tocó procesar la red peatonal de Ayacucho para calcular rutas.</p>
-        <p class="hoja__mano">← 8.º ciclo y contando</p>`,
+        <p class="hoja__lead">Estudiante de 8.º ciclo de Ingeniería de Sistemas en la Universidad Nacional de San Cristóbal de Huamanga.</p>
+        <p class="hoja__texto">Tengo experiencia en desarrollo de software, integración de sistemas y gestión de datos. He participado en el desarrollo de sistemas web, APIs y aplicaciones orientadas al procesamiento de información, y en investigación aplicada con inteligencia artificial.</p>
+        <p class="hoja__texto">Me interesa especialmente el análisis de datos y su uso en proyectos reales.</p>`,
       der: `
         <div class="hoja__retrato">${retrato()}</div>
         <dl class="hoja__datos">
