@@ -1,0 +1,179 @@
+/* =============================================================
+   BASE.CSS
+   Variables de diseño (la paleta sale de la imagen de
+   referencia), reseteo, tipografía y piezas reutilizables.
+   ============================================================= */
+
+:root {
+  /* Mesa */
+  --mesa: #131313;
+  --mesa-2: #1a1a1a;
+  --linea: rgba(240, 233, 220, 0.06);
+
+  /* Materiales */
+  --marfil: #f1ece3;
+  --papel: #f4efe4;
+  --nota: #f2e8c9;
+  --kraft: #c9a171;
+  --kraft-oscuro: #a9824f;
+  --cuero: #1b1b1c;
+  --metal: #c8c6c1;
+
+  /* Texto */
+  --texto: #f1ece3;
+  --texto-2: #b9b3a8;
+  --texto-3: #827d74;
+  --tinta: #1d1b18;
+  --tinta-2: #5d574e;
+
+  /* Acento: naranja del cordón */
+  --acento: #ec6a1f;
+  --acento-oscuro: #b84c12;
+
+  /* Tipografía */
+  --fuente: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+  --fuente-mono: "JetBrains Mono", Consolas, monospace;
+  --fuente-mano: "Kalam", "Comic Sans MS", cursive;
+
+  /* Movimiento */
+  --salida: cubic-bezier(0.16, 1, 0.3, 1);
+  --resorte: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  overflow: hidden; /* el escritorio ocupa la pantalla; no hay scroll */
+  background: var(--mesa);
+  color: var(--texto);
+  font-family: var(--fuente);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul[class],
+ol[class] {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+}
+
+::selection {
+  background: var(--acento);
+  color: #fff;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.acento {
+  color: var(--acento);
+}
+
+.etiqueta,
+dt {
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 4px;
+}
+
+.saltar {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--marfil);
+  color: var(--tinta);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transform: translate(-50%, -200%);
+  transition: transform 0.4s var(--salida);
+}
+
+.saltar:focus {
+  transform: translate(-50%, 0);
+}
+
+/* Aviso breve */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 300;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid rgba(241, 236, 227, 0.2);
+  border-radius: 6px;
+  background: #1d1d1d;
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  opacity: 0;
+  translate: -50% 10px;
+  transition: opacity 0.4s var(--salida), translate 0.4s var(--salida);
+  pointer-events: none;
+}
+
+.aviso.visible {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}

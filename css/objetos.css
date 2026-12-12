@@ -1,0 +1,410 @@
+/* =============================================================
+   OBJETOS.CSS
+   Los objetos del escritorio, dibujados solo con CSS (y algún
+   ícono SVG). Cada objeto es un <button>: se puede arrastrar,
+   enfocar con Tab y abrir con clic o Enter.
+   Tamaños internos en "cqw" (porcentaje del ancho del objeto):
+   así el mismo objeto se ve bien grande o pequeño.
+   ============================================================= */
+
+/* ---------- Comportamiento común ---------- */
+.objeto {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  z-index: 3;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--h) * 1px);
+  container-type: inline-size;
+  isolation: isolate;
+  rotate: calc(var(--r) * 1deg + var(--inclinar, 0deg));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.5)) drop-shadow(0 4px 4px rgba(0, 0, 0, 0.35));
+  transition:
+    translate 0.5s var(--resorte),
+    rotate 0.6s var(--resorte),
+    scale 0.4s var(--salida),
+    filter 0.4s ease;
+  /* aparición: caen sobre la mesa uno tras otro */
+  animation: caer 0.9s var(--salida) backwards;
+  animation-delay: calc(0.35s + var(--orden, 0) * 0.08s);
+}
+
+.objeto:hover,
+.objeto:focus-visible {
+  translate: 0 -8px;
+  filter: drop-shadow(0 34px 26px rgba(0, 0, 0, 0.55)) drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
+}
+
+.objeto:focus-visible {
+  outline-offset: 8px;
+}
+
+.objeto.arrastrando {
+  z-index: 30;
+  cursor: grabbing;
+  scale: 1.04;
+  filter: drop-shadow(0 46px 34px rgba(0, 0, 0, 0.6)) drop-shadow(0 8px 8px rgba(0, 0, 0, 0.35));
+  transition: scale 0.3s var(--salida), filter 0.3s ease, rotate 0.15s linear;
+}
+
+/* mientras su sección está abierta, el objeto "se levantó" de la mesa */
+.objeto.levantado {
+  visibility: hidden;
+}
+
+@keyframes caer {
+  from {
+    opacity: 0;
+    translate: 0 -36px;
+    scale: 1.06;
+  }
+}
+
+/* ======================= LIBRETA ======================= */
+.libreta {
+  border-radius: 8px 14px 14px 8px;
+}
+
+/* borde de las hojas que asoma por abajo y por la derecha */
+.libreta__hojas {
+  position: absolute;
+  left: 8px;
+  right: -3px;
+  top: 6px;
+  bottom: -7px;
+  z-index: -1;
+  border-radius: 6px 12px 12px 6px;
+  background: repeating-linear-gradient(0deg, #e8e1d0 0 2px, #d8cfbb 2px 3px);
+}
+
+.libreta__tapa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2cqw;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0 2.5%, rgba(255, 255, 255, 0.05) 3%, transparent 9%),
+    radial-gradient(ellipse at 28% 18%, rgba(255, 255, 255, 0.06), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),
+    var(--cuero);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* relieve: luz arriba, sombra abajo */
+.libreta__icono {
+  width: 17cqw;
+  fill: none;
+  stroke: #2e2e30;
+  stroke-width: 2.6;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.08)) drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.8));
+}
+
+.libreta__titulo {
+  font-size: 14cqw;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #2c2c2e;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.09), 0 -1px 0 rgba(0, 0, 0, 0.75);
+}
+
+.libreta__marca {
+  position: absolute;
+  width: 6cqw;
+  height: 6cqw;
+  border: 0 solid #2e2e30;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.07));
+}
+
+.libreta__marca--1 { left: 15%; top: 10%; border-width: 2px 0 0 2px; }
+.libreta__marca--2 { left: 15%; bottom: 14%; border-width: 0 0 2px 2px; }
+
+.libreta__elastico {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  right: 10%;
+  width: 4.5%;
+  background: linear-gradient(90deg, #070707, #2a2a2b 45%, #0c0c0c);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.6);
+}
+
+.libreta__cinta {
+  position: absolute;
+  left: 8%;
+  bottom: -15%;
+  z-index: -2;
+  width: 4.5%;
+  height: 20%;
+  background: linear-gradient(90deg, #b9500f, var(--acento) 50%, #b9500f);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  transition: height 0.5s var(--resorte);
+}
+
+.libreta:hover .libreta__cinta {
+  height: 26%;
+}
+
+/* ======================= NOTAS ======================= */
+/* Ojo: "cqw" solo funciona en los HIJOS del objeto (el contenedor es el
+   propio objeto), por eso los márgenes internos van en los hijos. */
+.nota {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 2px;
+  background: linear-gradient(172deg, #f7eed2, #f0e4c0 65%, #e7d8b0);
+  color: #2b2620;
+  text-align: left;
+}
+
+/* esquina ligeramente levantada */
+.nota::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 26%;
+  height: 26%;
+  background: linear-gradient(135deg, transparent 50%, rgba(80, 60, 20, 0.1) 50%);
+}
+
+.nota__texto {
+  position: relative;
+  align-self: flex-start;
+  margin: 15cqw 0 0 11cqw;
+  font-family: var(--fuente-mano);
+  font-size: 19cqw;
+  line-height: 1;
+  rotate: -5deg;
+}
+
+.nota__texto--largo {
+  font-size: 14.5cqw;
+}
+
+/* subrayado naranja hecho a mano */
+.nota__texto::after {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 12%;
+  bottom: -18%;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--acento);
+  rotate: -2deg;
+  transform-origin: left;
+  transform: scaleX(1);
+  transition: transform 0.5s var(--salida);
+}
+
+.nota:hover .nota__texto::after {
+  animation: trazar 0.5s var(--salida);
+}
+
+.nota__icono {
+  align-self: flex-end;
+  margin: 0 10cqw 10cqw 0;
+  font-family: var(--fuente-mono);
+  font-size: 13cqw;
+  font-weight: 500;
+}
+
+.nota__icono--caja {
+  padding: 0 3cqw;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  font-size: 10cqw;
+  font-weight: 700;
+}
+
+.nota__icono--svg {
+  width: 19cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* ======================= CARPETAS ======================= */
+.carpeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-radius: 10px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='k'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.15 0 0 0 0 0.05 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23k)'/%3E%3C/svg%3E"),
+    linear-gradient(175deg, #d5ae7d, #c79e6b 55%, #b98f5d);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 0 0 1px rgba(80, 50, 20, 0.12);
+  color: #3a2a18;
+  text-align: left;
+}
+
+.carpeta:hover,
+.carpeta:focus-visible {
+  translate: 0 -30px; /* se asoma como si la sacaras del montón */
+}
+
+.carpeta__pestana {
+  position: absolute;
+  top: -6%;
+  right: 9%;
+  z-index: -1;
+  width: 42%;
+  height: 10%;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #d9b484, #cfa776);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.carpeta__icono {
+  width: 16cqw;
+  margin: 20cqw 0 5cqw 12cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+
+.carpeta__titulo {
+  margin-left: 12cqw;
+  font-family: var(--fuente-mono);
+  font-size: 9cqw;
+  font-weight: 500;
+}
+
+.carpeta__titulo::after {
+  content: "";
+  display: block;
+  width: 26cqw;
+  height: 2px;
+  margin-top: 4cqw;
+  background: currentColor;
+}
+
+/* ======================= CELULAR ======================= */
+.telefono {
+  border-radius: 36px;
+  background: #0b0b0c;
+  box-shadow:
+    inset 0 0 0 1.5px #5d5d61,
+    inset 0 0 0 3.5px #1a1a1c;
+}
+
+/* marco metálico */
+.telefono::before {
+  content: "";
+  position: absolute;
+  inset: -2.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #9b9ba0, #3b3b3e 35%, #b4b4b8 62%, #47474a);
+}
+
+.telefono__pantalla {
+  position: absolute;
+  inset: 3.4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14cqw;
+  background: radial-gradient(ellipse at 50% 28%, #202024, #0c0c0d 70%);
+  color: var(--marfil);
+}
+
+/* reflejo del vidrio */
+.telefono__pantalla::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0 34%, transparent 34%);
+  pointer-events: none;
+}
+
+.telefono__estado,
+.movil__estado {
+  position: absolute;
+  top: 6cqw;
+  left: 11cqw;
+  right: 10cqw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 5.6cqw;
+  font-weight: 600;
+}
+
+/* señal + batería dibujadas con gradientes */
+.telefono__iconos {
+  width: 3.2em;
+  height: 0.78em;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 0.2em 35% no-repeat,
+    linear-gradient(currentColor, currentColor) 0.34em 100% / 0.2em 60% no-repeat,
+    linear-gradient(currentColor, currentColor) 0.68em 100% / 0.2em 85% no-repeat,
+    linear-gradient(currentColor, currentColor) 1.7em 50% / 1.35em 100% no-repeat;
+  border-radius: 1px;
+}
+
+.telefono__isla,
+.movil__isla {
+  position: absolute;
+  top: 4.8cqw;
+  left: 50%;
+  width: 30cqw;
+  height: 8.5cqw;
+  border-radius: 999px;
+  background: #000;
+  translate: -50% 0;
+}
+
+.telefono__sobre {
+  width: 25cqw;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.telefono__titulo {
+  margin-top: 7cqw;
+  font-size: 13cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.telefono__titulo::after {
+  content: "";
+  display: block;
+  width: 20cqw;
+  height: 3px;
+  margin: 5cqw auto 0;
+  background: var(--acento);
+}
+
+.telefono__flecha {
+  margin-top: 9cqw;
+  padding: 1cqw 6cqw;
+  border: 1.5px solid rgba(241, 236, 227, 0.6);
+  border-radius: 5px;
+  font-size: 8cqw;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.telefono:hover .telefono__flecha {
+  background: var(--marfil);
+  color: #111;
+}

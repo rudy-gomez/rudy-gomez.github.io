@@ -1,0 +1,254 @@
+/* =============================================================
+   CREDENCIAL.CSS
+   La tarjeta que cuelga del cordón. JS la mueve y rota en cada
+   cuadro (física); CSS define su aspecto, el giro 3D y el brillo.
+   Diseño a 300 px de ancho; JS la escala según la pantalla.
+   ============================================================= */
+
+.credencial {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10;
+  width: 300px;
+  cursor: grab;
+  transform-origin: 50% 0; /* gira desde el broche, como un péndulo */
+  perspective: 1400px;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  outline: none;
+}
+
+.credencial.arrastrando {
+  cursor: grabbing;
+}
+
+.credencial:focus-visible .credencial__cara {
+  outline: 2px solid var(--acento);
+  outline-offset: 6px;
+}
+
+/* ---------- Broche: argolla + mosquetón metálico ---------- */
+.credencial__broche {
+  position: relative;
+  display: block;
+  width: 34px;
+  height: 64px;
+  margin: 0 auto -16px;
+  z-index: 2;
+}
+
+.broche__argolla {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 26px;
+  height: 14px;
+  translate: -50% 0;
+  border: 4px solid #cfcdc8;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.broche__mosqueton {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 22px;
+  height: 46px;
+  translate: -50% 0;
+  border-radius: 9px 9px 12px 12px;
+  background: linear-gradient(90deg, #77757181, #ecebe7 40%, #a9a7a2 65%, #6f6d69);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* gatillo del mosquetón */
+.broche__mosqueton::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 10px;
+  width: 6px;
+  height: 22px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* ---------- Cuerpo con giro 3D ---------- */
+.credencial__giro {
+  position: relative;
+  aspect-ratio: 300 / 500;
+  transform-style: preserve-3d;
+  transition: transform 0.9s var(--salida);
+}
+
+.credencial.girada .credencial__giro {
+  transform: rotateY(180deg);
+}
+
+.credencial__cara {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 36px 26px 26px;
+  border-radius: 18px;
+  background: linear-gradient(170deg, #f5f1ea, #ebe5da);
+  color: var(--tinta);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 30px 50px -18px rgba(0, 0, 0, 0.75),
+    0 10px 18px -8px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.credencial__cara--dorso {
+  transform: rotateY(180deg);
+  background: linear-gradient(170deg, #1c1c1e, #141415);
+  color: var(--texto);
+  box-shadow:
+    0 30px 50px -18px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.credencial__ranura {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 58px;
+  height: 10px;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #161616;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Frente ---------- */
+.credencial__foto {
+  align-self: center;
+  width: 64%;
+  aspect-ratio: 1;
+  margin-top: 18px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(170deg, #e6ddcf, #d9cebd);
+}
+
+.foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.avatar__chaqueta { fill: #1f2125; }
+.avatar__polo { fill: #e7e3da; }
+.avatar__solapa { fill: none; stroke: #33363b; stroke-width: 4; stroke-linecap: round; }
+.avatar__piel { fill: #c88b60; }
+.avatar__piel-sombra { fill: #b07650; }
+.avatar__pelo { fill: #151010; }
+.avatar__ceja { fill: none; stroke: #151010; stroke-width: 3.4; stroke-linecap: round; }
+.avatar__esclera { fill: #fbf8f3; }
+.avatar__pupilas { fill: #151010; transition: transform 0.12s linear; }
+.avatar__nariz { fill: none; stroke: #9c6844; stroke-width: 2.4; stroke-linecap: round; }
+.avatar__boca { fill: none; stroke: #6b2f22; stroke-width: 2.8; stroke-linecap: round; }
+
+.avatar__ojos {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.09s ease;
+}
+
+.avatar__ojos.parpadeo {
+  transform: scaleY(0.08);
+}
+
+.credencial__nombre {
+  margin-top: 26px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.credencial__rol {
+  margin-top: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid #2a2724;
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #3b3731;
+}
+
+/* código de barras hecho con gradientes */
+.credencial__codigo {
+  width: 150px;
+  height: 36px;
+  margin-top: auto;
+  background: repeating-linear-gradient(90deg,
+    #1d1b18 0 2px, transparent 2px 4px,
+    #1d1b18 4px 5px, transparent 5px 7px,
+    #1d1b18 7px 10px, transparent 10px 11px,
+    #1d1b18 11px 12px, transparent 12px 15px);
+}
+
+/* reflejo que se mueve con la inclinación */
+.credencial__brillo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.5) 48%, transparent 60%);
+  background-size: 260% 100%;
+  background-position: var(--brillo, 50%) 0;
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- Dorso ---------- */
+.dorso__titulo {
+  margin-top: 22px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.dorso__monograma {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 6px;
+  margin: 28px 0;
+}
+
+.dorso__monograma span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(241, 236, 227, 0.08);
+}
+
+.dorso__monograma span.lleno {
+  background: var(--acento);
+}
+
+.dorso__datos {
+  display: grid;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.dorso__datos dt {
+  color: var(--texto-3);
+}
+
+.dorso__datos dd {
+  margin-top: 3px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}

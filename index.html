@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Rudy Gomez Bellido, desarrollador de software y estudiante de Ingeniería de Sistemas en la UNSCH (Ayacucho). Proyectos: SubeYA y Glasé.">
+  <meta name="author" content="Rudy Gomez Bellido">
+  <meta name="theme-color" content="#121212">
+  <title>Rudy Gomez Bellido — Portafolio</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Tipografías: Plus Jakarta Sans (títulos y texto), JetBrains Mono (etiquetas), Kalam (escritura a mano en las notas) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/escritorio.css">
+  <link rel="stylesheet" href="css/objetos.css">
+  <link rel="stylesheet" href="css/credencial.css">
+  <link rel="stylesheet" href="css/visores.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <a class="saltar" href="#" id="saltar">Abrir el perfil</a>
+
+  <!-- Etiquetas de las esquinas -->
+  <p class="esquina esquina--arriba">Portafolio<br>v1.0.0</p>
+  <p class="esquina esquina--abajo-izq">Rudy.gb <span>/</span> Portafolio</p>
+  <p class="esquina esquina--abajo-der">UNSCH<br>Ayacucho <span class="esquina__clima" id="clima"></span></p>
+
+  <!-- ===================== ESCRITORIO ===================== -->
+  <main class="mesa" id="mesa">
+    <!-- El cordón se dibuja en este canvas: sobre la mesa, pero detrás de los objetos y el texto -->
+    <canvas class="cordon" id="cordon" aria-hidden="true"></canvas>
+
+    <div class="escenario" id="escenario">
+
+      <header class="titular">
+        <h1 class="titular__nombre">Rudy Gomez Bellido<span class="acento">.</span></h1>
+        <p class="titular__rol">Desarrollador de software · Ing. de Sistemas, UNSCH</p>
+      </header>
+
+      <!-- ---------- Credencial (física con JS) ---------- -->
+      <div class="credencial" id="credencial" role="button" tabindex="0" aria-pressed="false"
+           aria-label="Credencial de Rudy Gomez Bellido. Arrástrala para moverla; Enter para darle la vuelta.">
+        <span class="credencial__broche" aria-hidden="true">
+          <span class="broche__argolla"></span>
+          <span class="broche__mosqueton"></span>
+        </span>
+        <div class="credencial__giro">
+          <div class="credencial__cara credencial__cara--frente">
+            <span class="credencial__ranura" aria-hidden="true"></span>
+            <div class="credencial__foto">
+              <img class="foto" id="foto" src="assets/img/foto-perfil.jpg" width="760" height="950" alt="Foto de Rudy Gomez Bellido">
+            </div>
+            <p class="credencial__nombre">Rudy Gomez<br>Bellido</p>
+            <p class="credencial__rol">Desarrollador de software<br>UNSCH – Ayacucho</p>
+            <span class="credencial__codigo" aria-hidden="true"></span>
+            <span class="credencial__brillo" aria-hidden="true"></span>
+          </div>
+          <div class="credencial__cara credencial__cara--dorso">
+            <span class="credencial__ranura" aria-hidden="true"></span>
+            <p class="dorso__titulo">Hablemos</p>
+            <div class="dorso__monograma" id="monograma" aria-hidden="true"></div>
+            <dl class="dorso__datos">
+              <div><dt>Correo</dt><dd>rudygb2030@gmail.com</dd></div>
+              <div><dt>Base</dt><dd>Huamanga, Ayacucho</dd></div>
+            </dl>
+            <span class="credencial__brillo" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- Libreta: Perfil ---------- -->
+      <button class="objeto libreta" type="button" data-objeto="libreta" data-abre="libreta" aria-label="Abrir la libreta: perfil, formación y experiencia">
+        <span class="libreta__hojas" aria-hidden="true"></span>
+        <span class="libreta__tapa">
+          <span class="libreta__marca libreta__marca--1" aria-hidden="true"></span>
+          <span class="libreta__marca libreta__marca--2" aria-hidden="true"></span>
+          <svg class="libreta__icono" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="17" r="8"/><path d="M9 42 C10 31 17 27 24 27 C31 27 38 31 39 42 Z"/></svg>
+          <span class="libreta__titulo">Perfil</span>
+        </span>
+        <span class="libreta__elastico" aria-hidden="true"></span>
+        <span class="libreta__cinta" aria-hidden="true"></span>
+      </button>
+
+      <!-- ---------- Notas: Habilidades ---------- -->
+      <button class="objeto nota" type="button" data-objeto="nota-1" data-abre="habilidades" aria-label="Habilidades: Python">
+        <span class="nota__texto">Python</span>
+        <span class="nota__icono" aria-hidden="true">&gt;&gt;&gt;</span>
+      </button>
+      <button class="objeto nota" type="button" data-objeto="nota-2" data-abre="habilidades" aria-label="Habilidades: SQL">
+        <span class="nota__texto">SQL</span>
+        <svg class="nota__icono nota__icono--svg" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5 V18.5 C4 20.2 7.6 21.5 12 21.5 C16.4 21.5 20 20.2 20 18.5 V5.5 M4 12 C4 13.7 7.6 15 12 15 C16.4 15 20 13.7 20 12"/></svg>
+      </button>
+      <button class="objeto nota" type="button" data-objeto="nota-3" data-abre="habilidades" aria-label="Habilidades: Power BI">
+        <span class="nota__texto">Power BI</span>
+        <svg class="nota__icono nota__icono--svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 H21 M6 21 V13 M11 21 V8 M16 21 V4"/></svg>
+      </button>
+      <button class="objeto nota" type="button" data-objeto="nota-4" data-abre="habilidades" aria-label="Habilidades: Next.js">
+        <span class="nota__texto">Next.js</span>
+        <span class="nota__icono" aria-hidden="true">&lt;/&gt;</span>
+      </button>
+
+      <!-- ---------- Carpetas: Proyectos ---------- -->
+      <button class="objeto carpeta" type="button" data-objeto="carpeta-1" data-abre="proyecto" data-indice="0" aria-label="Abrir proyecto: SubeYA">
+        <span class="carpeta__pestana" aria-hidden="true"></span>
+        <svg class="carpeta__icono" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="6" width="26" height="20" rx="2"/><path d="M3 12 H29 M7 9 h1 M10 9 h1"/></svg>
+        <span class="carpeta__titulo">SubeYA</span>
+      </button>
+      <button class="objeto carpeta" type="button" data-objeto="carpeta-2" data-abre="proyecto" data-indice="1" aria-label="Abrir proyecto: Glasé">
+        <span class="carpeta__pestana" aria-hidden="true"></span>
+        <svg class="carpeta__icono" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4 L29 10 L16 16 L3 10 Z M3 16 L16 22 L29 16 M3 22 L16 28 L29 22"/></svg>
+        <span class="carpeta__titulo">Glasé</span>
+      </button>
+
+      <!-- ---------- Celular: Contacto ---------- -->
+      <button class="objeto telefono" type="button" data-objeto="telefono" data-abre="contacto" aria-label="Abrir el celular: contacto">
+        <span class="telefono__pantalla">
+          <span class="telefono__estado" aria-hidden="true"><time class="reloj">20:00</time><span class="telefono__iconos"></span></span>
+          <span class="telefono__isla" aria-hidden="true"></span>
+          <svg class="telefono__sobre" viewBox="0 0 48 36" aria-hidden="true"><rect x="2" y="2" width="44" height="32" rx="4"/><path d="M3 4 L24 21 L45 4"/></svg>
+          <span class="telefono__titulo">Contacto</span>
+          <span class="telefono__flecha" aria-hidden="true">→</span>
+        </span>
+      </button>
+
+      <!-- Etiqueta flotante "Clic para abrir" -->
+      <p class="indicador" id="indicador" aria-hidden="true">
+        <span class="indicador__texto">Clic para abrir</span>
+        <span class="indicador__linea"></span>
+      </p>
+    </div>
+  </main>
+
+  <!-- ===================== LIBRETA ABIERTA ===================== -->
+  <dialog class="visor visor--libreta" id="visor-libreta" aria-labelledby="libro-titulo">
+    <button class="visor__cerrar" type="button" data-cerrar>Cerrar <span aria-hidden="true">✕</span></button>
+    <div class="libro pieza" data-pieza>
+      <nav class="libro__pestanas" aria-label="Secciones de la libreta">
+        <button class="libro__pestana" type="button" data-pagina="perfil" aria-pressed="true">Perfil</button>
+        <button class="libro__pestana" type="button" data-pagina="formacion" aria-pressed="false">Formación</button>
+        <button class="libro__pestana" type="button" data-pagina="experiencia" aria-pressed="false">Experiencia</button>
+      </nav>
+      <div class="libro__hoja libro__hoja--izq" id="pagina-izq"></div>
+      <div class="libro__hoja libro__hoja--der" id="pagina-der"></div>
+      <span class="libro__lomo" aria-hidden="true"></span>
+    </div>
+  </dialog>
+
+  <!-- ===================== EXPEDIENTE DE PROYECTO ===================== -->
+  <dialog class="visor visor--proyecto" id="visor-proyecto" aria-labelledby="expediente-titulo">
+    <button class="visor__cerrar" type="button" data-cerrar>Cerrar <span aria-hidden="true">✕</span></button>
+    <div class="expediente pieza" data-pieza>
+      <span class="expediente__clip" aria-hidden="true"></span>
+      <article class="expediente__hoja" id="expediente-hoja"></article>
+      <nav class="expediente__nav" aria-label="Otros proyectos">
+        <button class="expediente__paso" type="button" id="proyecto-anterior">← Anterior</button>
+        <span class="expediente__contador" id="proyecto-contador">01 / 02</span>
+        <button class="expediente__paso" type="button" id="proyecto-siguiente">Siguiente →</button>
+      </nav>
+    </div>
+  </dialog>
+
+  <!-- ===================== TABLERO DE HABILIDADES ===================== -->
+  <dialog class="visor visor--habilidades" id="visor-habilidades" aria-labelledby="tablero-titulo">
+    <button class="visor__cerrar" type="button" data-cerrar>Cerrar <span aria-hidden="true">✕</span></button>
+    <div class="tablero pieza" data-pieza>
+      <header class="tablero__cabecera">
+        <p class="etiqueta">02 — Habilidades</p>
+        <h2 class="tablero__titulo" id="tablero-titulo">Lo que uso para construir</h2>
+      </header>
+      <div class="tablero__grupos" id="tablero-grupos"></div>
+    </div>
+  </dialog>
+
+  <!-- ===================== CELULAR: CONTACTO ===================== -->
+  <dialog class="visor visor--contacto" id="visor-contacto" aria-labelledby="movil-titulo">
+    <button class="visor__cerrar" type="button" data-cerrar>Cerrar <span aria-hidden="true">✕</span></button>
+    <div class="movil pieza" data-pieza>
+      <div class="movil__pantalla">
+        <div class="movil__estado" aria-hidden="true"><time class="reloj">20:00</time><span class="telefono__iconos"></span></div>
+        <span class="movil__isla" aria-hidden="true"></span>
+
+        <div class="movil__app">
+          <p class="etiqueta">Contacto</p>
+          <h2 class="movil__titulo" id="movil-titulo">¿Construimos algo<span class="acento">?</span></h2>
+          <p class="movil__texto">Estoy abierto a prácticas, proyectos y colaboraciones.</p>
+
+          <div class="movil__correo">
+            <a href="mailto:rudygb2030@gmail.com" id="correo-enlace">rudygb2030@gmail.com</a>
+            <button type="button" id="btn-copiar">Copiar</button>
+          </div>
+
+          <form class="formulario" id="formulario" novalidate>
+            <div class="campo">
+              <label for="campo-nombre">Nombre</label>
+              <input id="campo-nombre" name="nombre" type="text" autocomplete="name" required minlength="3" aria-describedby="error-nombre">
+              <p class="campo__error" id="error-nombre"></p>
+            </div>
+            <div class="campo">
+              <label for="campo-correo">Correo</label>
+              <input id="campo-correo" name="correo" type="email" autocomplete="email" required aria-describedby="error-correo">
+              <p class="campo__error" id="error-correo"></p>
+            </div>
+            <fieldset class="motivos">
+              <legend>Motivo</legend>
+              <label><input type="radio" name="motivo" value="Prácticas" checked><span>Prácticas</span></label>
+              <label><input type="radio" name="motivo" value="Proyecto"><span>Proyecto</span></label>
+              <label><input type="radio" name="motivo" value="Consulta"><span>Consulta</span></label>
+            </fieldset>
+            <div class="campo">
+              <label for="campo-mensaje">Mensaje</label>
+              <textarea id="campo-mensaje" name="mensaje" rows="3" required minlength="20" maxlength="500" aria-describedby="error-mensaje"></textarea>
+              <p class="campo__error" id="error-mensaje"></p>
+            </div>
+            <button class="movil__enviar" type="submit">Enviar mensaje <span aria-hidden="true">→</span></button>
+            <p class="formulario__estado" id="formulario-estado" role="status"></p>
+          </form>
+
+          <ul class="movil__redes" id="redes"></ul>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+
+  <script src="js/utilidades.js" defer></script>
+  <script src="js/datos.js" defer></script>
+  <script src="js/clases/Escenario.js" defer></script>
+  <script src="js/clases/Colgante.js" defer></script>
+  <script src="js/clases/Objeto.js" defer></script>
+  <script src="js/clases/Visor.js" defer></script>
+  <script src="js/modulos/estado.js" defer></script>
+  <script src="js/modulos/libreta.js" defer></script>
+  <script src="js/modulos/proyectos.js" defer></script>
+  <script src="js/modulos/habilidades.js" defer></script>
+  <script src="js/modulos/contacto.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

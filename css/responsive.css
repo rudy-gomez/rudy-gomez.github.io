@@ -1,0 +1,94 @@
+/* =============================================================
+   RESPONSIVE.CSS
+   El escritorio cambia de composición en celular (lo decide JS
+   según la forma de la pantalla). Aquí se adaptan las esquinas
+   y los visores a pantallas angostas.
+   ============================================================= */
+
+@media (max-width: 760px) {
+  .esquina {
+    font-size: 9.5px;
+  }
+
+  /* en celular el titular y las carpetas ocupan esos rincones */
+  .esquina {
+    display: none;
+  }
+
+  .visor {
+    padding: 64px 12px 16px;
+    place-items: start center;
+  }
+
+  .visor__cerrar {
+    top: 14px;
+    right: 14px;
+  }
+
+  /* el libro se convierte en un cuaderno de una sola columna */
+  .libro {
+    grid-template-columns: 1fr;
+    width: 100%;
+    aspect-ratio: auto;
+    margin-top: 30px;
+    padding: 10px;
+  }
+
+  .libro__hoja {
+    overflow: visible;
+  }
+
+  .libro__hoja--izq { border-radius: 6px 6px 0 0; box-shadow: inset 0 -20px 26px -24px rgba(0, 0, 0, 0.35); }
+  .libro__hoja--der { border-radius: 0 0 6px 6px; box-shadow: none; }
+  .libro__lomo { display: none; }
+
+  .libro__pestanas {
+    left: 10px;
+    right: auto;
+  }
+
+  .libro__pestana {
+    padding: 8px 11px 12px;
+    font-size: 10.5px;
+  }
+
+  .hoja-volteo {
+    display: none;
+  }
+
+  .expediente {
+    padding: 18px 12px 10px;
+    margin-top: 20px;
+  }
+
+  .expediente__hoja {
+    max-height: none;
+    rotate: 0deg;
+  }
+
+  .exp__meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .exp__meta div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .exp__cuerpo {
+    grid-template-columns: 1fr;
+  }
+
+  .tablero__grupos {
+    grid-template-columns: 1fr;
+  }
+
+  .movil {
+    height: calc(100vh - 90px);
+    border-radius: 44px;
+  }
+
+  .movil__pantalla {
+    border-radius: 36px;
+  }
+}
